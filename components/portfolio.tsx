@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import {
   ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Blocks, BrainCircuit, Braces, ChevronDown,
-  Code2, Database, GitBranch, Languages, Layers3, LayoutTemplate,
+  Code2, Database, Download, GitBranch, Languages, Layers3, LayoutTemplate,
   LockKeyhole, Mail, MapPin, Network, Server, Smartphone, Terminal, Workflow, Wrench,
 } from "lucide-react";
 import { labels, profile, skills, type Locale, type Localized } from "@/data/profile";
@@ -24,6 +24,17 @@ function ExternalLink({ href, children, className }: { href?: string; children: 
   return href ? <a href={href} className={className}>{children}<ArrowUpRight size={14} aria-hidden="true" /></a> : null;
 }
 
+function CVLink({ locale, className }: { locale: Locale; className?: string }) {
+  const href = profile.contact.resume[locale];
+  if (!href) return null;
+
+  return (
+    <a className={className} href={href} download>
+      <Download size={15} aria-hidden="true" />{labels.cv[locale]}
+    </a>
+  );
+}
+
 function Header({ locale }: { locale: Locale }) {
   const other = locale === "en" ? "fr" : "en";
   const links = sections.slice(0, -1).map(section => <a key={section} href={"#" + section}>{labels[section][locale]}</a>);
@@ -35,7 +46,8 @@ function Header({ locale }: { locale: Locale }) {
         <div className="header-actions">
           <a className="locale-link" href={"/" + other} hrefLang={other} lang={other} aria-label={other === "fr" ? "Voir le site en français" : "View the site in English"}>{other.toUpperCase()}</a>
           <ThemeButton locale={locale} />
-          <MobileNav locale={locale}>{links}<a href="#contact">{labels.contact[locale]}</a></MobileNav>
+          <CVLink locale={locale} className="button secondary header-cv" />
+          <MobileNav locale={locale}>{links}<a href="#contact">{labels.contact[locale]}</a><CVLink locale={locale} /></MobileNav>
         </div>
       </div>
     </header>
@@ -141,7 +153,10 @@ export function Portfolio({ locale }: { locale: Locale }) {
             <p className="hello">{locale === "en" ? "Hi, I’m" : "Bonjour, je suis"} <strong>{profile.name}</strong><span>.</span></p>
             <h1 id="intro-title">{t(profile.headline)} <em>{t(profile.headlineAccent)}</em></h1>
             <p className="hero-intro">{t(profile.intro)}</p>
-            <div className="hero-actions"><a className="button primary" href="#projects">{t(labels.work)}<ArrowDown size={16} aria-hidden="true" /></a></div>
+            <div className="hero-actions">
+              <a className="button primary" href="#projects">{t(labels.work)}<ArrowDown size={16} aria-hidden="true" /></a>
+              <CVLink locale={locale} className="button secondary" />
+            </div>
             <div className="hero-links">
               <ExternalLink href={profile.contact.github} className="text-link">GitHub</ExternalLink>
               <ExternalLink href={profile.contact.linkedin} className="text-link">LinkedIn</ExternalLink>
@@ -224,6 +239,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
               {profile.contact.email && <a className="text-link contact-email" href={"mailto:" + profile.contact.email}>{profile.contact.email}<ArrowUpRight size={15} aria-hidden="true" /></a>}
               <ExternalLink href={profile.contact.github} className="text-link">GitHub</ExternalLink>
               <ExternalLink href={profile.contact.linkedin} className="text-link">LinkedIn</ExternalLink>
+              <CVLink locale={locale} className="text-link" />
             </div>
           </Reveal>
         </section>

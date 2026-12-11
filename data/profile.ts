@@ -8,6 +8,7 @@ type Contact = {
   github?: string;
   linkedin?: string;
   email?: string;
+  resume: Partial<Record<Locale, string>>;
 };
 
 export const profile = {
@@ -42,6 +43,10 @@ export const profile = {
     github: "https://github.com/yassinemchereg",
     linkedin: "https://www.linkedin.com/in/mcheregyassine",
     email: "yassinemchereg@gmail.com",
+    resume: {
+      en: "/resume/yassine-mchereg-en.pdf",
+      fr: "/resume/yassine-mchereg-fr.pdf",
+    },
   } as Contact,
 };
 
@@ -74,6 +79,7 @@ export const labels = {
   projects: text("Projects", "Projets"),
   skills: text("Skills", "Compétences"),
   contact: text("Contact", "Contact"),
+  cv: text("Download CV", "Télécharger le CV"),
   work: text("View my work", "Voir mes projets"),
   selectedWork: text("Selected projects", "Projets sélectionnés"),
   experienceTitle: text("Experience", "Expérience"),

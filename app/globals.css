@@ -77,6 +77,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .button:hover { transform: translateY(-2px); }
 .primary { background: var(--accent); color: var(--on-accent); }
 .primary:hover { background: var(--accent-strong); }
+.secondary { background: var(--panel); border-color: var(--line); color: var(--text); }
+.secondary:hover { border-color: var(--faint); }
+.header-cv { min-height: 34px; font-size: .75rem; padding: 6px 9px; white-space: nowrap; }
 .text-link { display: inline-flex; align-items: center; gap: 6px; width: fit-content; color: var(--muted); }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1.09fr) minmax(0, 0.91fr); align-items: center; gap: clamp(26px, 5vw, 77px); padding-block: clamp(54px, 7.1vw, 108px) clamp(44px, 5.7vw, 80px); }
@@ -283,6 +286,7 @@ h1 em { display: block; color: var(--accent); font-style: normal; }
 @media (max-width: 740px) {
   .shell { width: calc(100% - 34px); }
   .header-inner { min-height: 61px; gap: 6px; }
+  .header-cv { display: none; }
   .hero { grid-template-columns: 1fr; padding-block: 38px 34px; }
   .hello { margin-top: 21px; }
   .flow-track { margin-block: 9px 14px; }

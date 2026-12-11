@@ -23,6 +23,7 @@ npm start
 
 - Edit `data/profile.ts` for your headline, availability, skills, and contact information. Add both English and French strings to each localized field.
 - Edit `data/projects.ts` for the internship timeline and project index. Each full-width card shows its architecture on the right. Edit `diagram.stages` for the layout and use `diagram.caption` to identify a proposed flow. Keep `implemented` for functionality verified in source and `planned` for work still in progress. Add `repo`, `demo`, and `screenshot` only when they are ready to share. Place screenshot files under `public` and include English and French alt text and dimensions in the data.
+- Replace the PDFs in `public/resume/` to update the CV downloads. The locale-specific file paths are configured in `profile.contact.resume`.
 - Omit an optional entry from `profile.contact` to hide its links.
 - Edit the color tokens in `app/globals.css` to adjust the dark and light themes. The theme preference is stored on the visitor’s device.
 
