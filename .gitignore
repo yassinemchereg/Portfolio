@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.next-preview/
+.next-live/
+out/
+public/review/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
