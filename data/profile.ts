@@ -84,6 +84,7 @@ export const labels = {
   problem: text("The problem", "Le problème"),
   solution: text("Technical approach", "Approche technique"),
   architecture: text("Architecture", "Architecture"),
+  repositoryStructure: text("Repository structure", "Structure du dépôt"),
   contributions: text("My contributions", "Mes contributions"),
   challenge: text("Engineering challenge", "Défi technique"),
   implemented: text("Implemented in the public code", "Implémenté dans le dépôt public"),

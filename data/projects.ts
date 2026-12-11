@@ -1,6 +1,6 @@
 import { text, type Localized } from "./profile";
 
-export type ProjectCategory = "engineering" | "mobile" | "internship";
+export type ProjectCategory = "engineering" | "mobile" | "internship" | "algorithms";
 
 type DiagramNode = {
   name: string | Localized;
@@ -25,7 +25,7 @@ export type Project = {
   planned?: Localized[];
   stack: string[];
   plannedStack?: string[];
-  diagram: { caption?: Localized; stages: DiagramNode[][] };
+  diagram: { title?: Localized; caption?: Localized; layout?: "examples"; stages: DiagramNode[][] };
   repo?: string;
   demo?: string;
   screenshot?: { src: string; alt: Localized; width: number; height: number };
@@ -214,6 +214,45 @@ export const projects: Project[] = [
       ],
     },
     repo: "https://github.com/yassinemchereg/EMSI_Connect", theme: "amber",
+  },
+  {
+    id: "leetcode", category: "algorithms", name: "LeetCode Solutions", kind: text("Algorithms & data structures", "Algorithmique et structures de données"),
+    status: text("Practice repository", "Dépôt d’exercices"),
+    summary: text(
+      "My Java and C++ solutions for algorithm practice, including hash maps, string grouping and linked lists.",
+      "Mes solutions en Java et C++ pour m’entraîner à l’algorithmique, notamment les tables de hachage, le regroupement de chaînes et les listes chaînées.",
+    ),
+    problem: text(
+      "Working through short problems helps me recognize when a data structure simplifies an algorithm.",
+      "Résoudre des problèmes courts m’aide à reconnaître quand une structure de données simplifie un algorithme.",
+    ),
+    solution: text(
+      "Two Sum uses a hash map to look up earlier values. Group Anagrams uses sorted strings as keys. Merge Two Sorted Lists rebuilds the result by linking existing nodes.",
+      "Two Sum utilise une table de hachage pour retrouver les valeurs déjà parcourues. Group Anagrams utilise des chaînes triées comme clés. Merge Two Sorted Lists relie les nœuds existants.",
+    ),
+    architecture: text(
+      "The repository has separate Java and C++ source files named for each problem, so readers can jump straight to an implementation.",
+      "Le dépôt contient des fichiers Java et C++ distincts, nommés par problème, pour accéder directement à chaque implémentation.",
+    ),
+    challenge: text(
+      "I practiced using a hash map to find a complement in Two Sum without scanning the rest of the array for every value.",
+      "Dans Two Sum, je me suis entraîné à chercher un complément dans une table de hachage sans parcourir le reste du tableau pour chaque valeur.",
+    ),
+    contributions: [text(
+      "Wrote and collected individual practice solutions in Java and C++.",
+      "Écriture et regroupement de solutions d’entraînement en Java et C++.",
+    )],
+    stack: ["Java", "C++"],
+    diagram: {
+      title: text("Solution patterns", "Approches de résolution"),
+      layout: "examples",
+      stages: [
+        [{ name: "Two Sum", detail: text("Java · Hash map lookup", "Java · Recherche par table de hachage"), kind: "data" }],
+        [{ name: "Group Anagrams", detail: text("C++ · Sorted keys and hash buckets", "C++ · Clés triées et regroupement par hachage"), kind: "worker" }],
+        [{ name: "Merge Two Sorted Lists", detail: text("Java · Linked-list pointers", "Java · Pointeurs de listes chaînées"), kind: "gateway" }],
+      ],
+    },
+    repo: "https://github.com/yassinemchereg/leetcode", theme: "amber",
   },
 ];
 

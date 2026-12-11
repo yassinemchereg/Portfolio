@@ -11,6 +11,7 @@ const categories = {
   engineering: text("Backend & systems", "Backend et systèmes"),
   mobile: text("Mobile", "Mobile"),
   internship: text("Internships", "Stages"),
+  algorithms: text("Algorithms", "Algorithmique"),
 };
 
 type IndexEntry = { id: string; category: ProjectCategory; searchText: string };

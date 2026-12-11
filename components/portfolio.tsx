@@ -56,16 +56,17 @@ const diagramIcons = {
 
 function ProjectDiagram({ project, locale }: { project: Project; locale: Locale }) {
   const captionId = "diagram-" + project.id;
+  const showConnections = project.diagram.layout !== "examples";
   return (
     <figure className="project-art" aria-labelledby={captionId}>
       <figcaption className="diagram-caption" id={captionId}>
-        <Workflow size={15} aria-hidden="true" />{labels.architecture[locale]}
+        <Workflow size={15} aria-hidden="true" />{(project.diagram.title ?? labels.architecture)[locale]}
         {project.diagram.caption && <span className="diagram-status">{project.diagram.caption[locale]}</span>}
       </figcaption>
-      <ol className="diagram-flow" role="list">
+      <ol className={showConnections ? "diagram-flow" : "diagram-flow grid gap-2"} role="list">
         {project.diagram.stages.map((stage, index) => (
           <li key={index}>
-            {index > 0 && <div className="diagram-connector" aria-hidden="true"><ArrowDown size={14} /></div>}
+            {showConnections && index > 0 && <div className="diagram-connector" aria-hidden="true"><ArrowDown size={14} /></div>}
             <ul className="diagram-stage" role="list">
               {stage.map(node => {
                 const Icon = diagramIcons[node.kind];
@@ -105,7 +106,7 @@ function ProjectCard({ project, locale }: { project: Project; locale: Locale }) 
           <div className="detail-grid">
             <ProjectDetail label={t(labels.problem)}><p>{t(project.problem)}</p></ProjectDetail>
             <ProjectDetail label={t(labels.solution)}><p>{t(project.solution)}</p></ProjectDetail>
-            <ProjectDetail label={t(labels.architecture)}><p>{t(project.architecture)}</p></ProjectDetail>
+            <ProjectDetail label={t(project.diagram.layout === "examples" ? labels.repositoryStructure : labels.architecture)}><p>{t(project.architecture)}</p></ProjectDetail>
             <ProjectDetail label={t(labels.challenge)}><p>{t(project.challenge)}</p></ProjectDetail>
             <ProjectDetail label={t(labels.contributions)}><ul>{project.contributions.map(item => <li key={item.en}>{t(item)}</li>)}</ul></ProjectDetail>
             <ProjectDetail label={t(labels.stack)}><Tags values={project.stack} /></ProjectDetail>
